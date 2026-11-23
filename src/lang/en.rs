@@ -296,5 +296,11 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("wayland-drm-tip", "For unattended access on Wayland, try DRM screen capture, or use X11 if it does not work."),
         ("login-wayland-drm-tip", "To access the Wayland login screen, try DRM screen capture or switch it to X11."),
         ("unicode-input-tip", "Capture Unicode text sent by tools such as KeePassXC Auto-Type. Requires input source 1."),
+        ("server-profile-service", "Service server (default)"),
+        ("server-profile-selector-tip", "Server used for outgoing connections. The RustDesk service is not affected. A profile can also be chosen per connection with <ID>@<profile>."),
+        ("server-profiles-tip", "Profiles are only used by this client for outgoing connections. The service stays connected to the server configured under ID/Relay Server. Connect with <ID>@<profile> or select a profile next to the Connect button."),
+        ("server-profiles-empty", "No server profiles defined"),
+        ("server-profile-name-tip", "Name: 1-32 characters, letters, digits, - and _ only"),
+        ("server-profile-name-exists", "A profile with this name already exists"),
     ].iter().cloned().collect();
 }

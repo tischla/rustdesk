@@ -834,5 +834,17 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Enable Unicode input", "Unicode-Eingabe aktivieren"),
         ("unicode-input-tip", "Unicode-Text erfassen, der von Werkzeugen wie KeePassXC Auto-Type gesendet wird. Erfordert Eingabequelle 1."),
         ("Remote terminal access requires an active desktop session", "Der Fernzugriff auf das Terminal erfordert eine aktive Desktop-Sitzung"),
+        ("Server profiles", "Serverprofile"),
+        ("Manage server profiles", "Serverprofile verwalten"),
+        ("Description", "Beschreibung"),
+        ("Key", "Schlüssel"),
+        ("Invalid ID Server", "Ungültiger ID-Server"),
+        ("Invalid Key", "Ungültiger Schlüssel"),
+        ("server-profile-service", "Server des Dienstes (Standard)"),
+        ("server-profile-selector-tip", "Server für ausgehende Verbindungen. Der RustDesk-Dienst ist davon nicht betroffen. Pro Verbindung kann ein Profil auch mit <ID>@<Profil> gewählt werden."),
+        ("server-profiles-tip", "Profile gelten nur für ausgehende Verbindungen dieses Clients. Der Dienst bleibt mit dem unter ID-/Relay-Server eingestellten Server verbunden. Verbinden mit <ID>@<Profil> oder Profil neben der Schaltfläche Verbinden auswählen."),
+        ("server-profiles-empty", "Keine Serverprofile angelegt"),
+        ("server-profile-name-tip", "Name: 1-32 Zeichen, nur Buchstaben, Ziffern, - und _"),
+        ("server-profile-name-exists", "Ein Profil mit diesem Namen existiert bereits"),
     ].iter().cloned().collect();
 }
