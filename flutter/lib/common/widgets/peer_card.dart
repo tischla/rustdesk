@@ -1367,6 +1367,10 @@ void _rdpDialog(String id) async {
   final userController = TextEditingController(text: username);
   final passwordController = TextEditingController(
       text: await bind.mainGetPeerOption(id: id, key: 'rdp_password'));
+  final widthController = TextEditingController(
+      text: await bind.mainGetPeerOption(id: id, key: 'rdp_width'));
+  final heightController = TextEditingController(
+      text: await bind.mainGetPeerOption(id: id, key: 'rdp_height'));
   RxBool secure = true.obs;
 
   gFFI.dialogManager.show((setState, close, context) {
@@ -1379,6 +1383,10 @@ void _rdpDialog(String id) async {
           id: id, key: 'rdp_username', value: username);
       await bind.mainSetPeerOption(
           id: id, key: 'rdp_password', value: password);
+      await bind.mainSetPeerOption(
+          id: id, key: 'rdp_width', value: widthController.text.trim());
+      await bind.mainSetPeerOption(
+          id: id, key: 'rdp_height', value: heightController.text.trim());
       showToast(translate('Successful'));
       close();
     }
@@ -1431,6 +1439,40 @@ void _rdpDialog(String id) async {
                             labelText:
                                 isDesktop ? null : translate('Username')),
                         controller: userController,
+                      ).workaroundFreezeLinuxMint(),
+                    ),
+                  ],
+                ).marginOnly(bottom: stateGlobal.isPortrait.isFalse ? 8 : 0)),
+            Obx(() => Row(
+                  children: [
+                    stateGlobal.isPortrait.isFalse
+                        ? ConstrainedBox(
+                            constraints: const BoxConstraints(minWidth: 140),
+                            child: Text(
+                              "${translate('Resolution')}:",
+                              textAlign: TextAlign.right,
+                            ).marginOnly(right: 10))
+                        : SizedBox.shrink(),
+                    Expanded(
+                      child: TextField(
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly
+                        ],
+                        decoration: InputDecoration(
+                            labelText:
+                                isDesktop ? null : translate('Resolution'),
+                            hintText: '1920'),
+                        controller: widthController,
+                      ).workaroundFreezeLinuxMint(),
+                    ),
+                    Text(' x ').marginSymmetric(horizontal: 4),
+                    Expanded(
+                      child: TextField(
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly
+                        ],
+                        decoration: InputDecoration(hintText: '1080'),
+                        controller: heightController,
                       ).workaroundFreezeLinuxMint(),
                     ),
                   ],

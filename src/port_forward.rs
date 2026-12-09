@@ -40,6 +40,10 @@ fn run_rdp(port: u16, name: &str) {
     // user's Default.rdp settings and avoids unsigned-file warnings or policies.
     match std::process::Command::new("mstsc")
         .arg(format!("/v:localhost:{}", port))
+        .args(rdp_size_args(
+            &std::env::var("rdp_width").unwrap_or_default(),
+            &std::env::var("rdp_height").unwrap_or_default(),
+        ))
         .spawn()
     {
         Ok(child) => {
@@ -49,6 +53,19 @@ fn run_rdp(port: u16, name: &str) {
             let _ = (child, name);
         }
         Err(err) => log::warn!("Failed to launch mstsc: {}", err),
+    }
+}
+
+fn rdp_size_args(width: &str, height: &str) -> Vec<String> {
+    let parse = |v: &str| {
+        v.trim()
+            .parse::<u32>()
+            .ok()
+            .filter(|v| (200..=8192).contains(v))
+    };
+    match (parse(width), parse(height)) {
+        (Some(w), Some(h)) => vec![format!("/w:{}", w), format!("/h:{}", h)],
+        _ => vec![],
     }
 }
 
@@ -794,5 +811,24 @@ mod login_tests {
             assert!(login_with_hash(&ui, "pw", hash("a"), "a", 1, true, &mut Default::default(), &mut a).await);
             assert!(login_at(&mut a_peer).await.port_forward().multiplex);
         });
+    }
+}
+
+#[cfg(test)]
+mod rdp_size_tests {
+    use super::rdp_size_args;
+
+    #[test]
+    fn valid_size_passes_width_and_height_to_mstsc() {
+        assert_eq!(rdp_size_args("1920", " 1080 "), vec!["/w:1920", "/h:1080"]);
+    }
+
+    #[test]
+    fn missing_or_invalid_size_keeps_default_rdp() {
+        assert!(rdp_size_args("", "").is_empty());
+        assert!(rdp_size_args("1920", "").is_empty());
+        assert!(rdp_size_args("abc", "1080").is_empty());
+        assert!(rdp_size_args("100", "1080").is_empty());
+        assert!(rdp_size_args("9000", "1080").is_empty());
     }
 }
